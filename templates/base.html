@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fleet Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=6">
+</head>
+
+<body>
+    {% if session.user_id %}
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🚛 Fleet Management System</h2>
+            </div>
+            <ul class="nav-menu">
+                {% if session.role == 'admin' %}
+                <li><a href="{{ url_for('admin_dashboard') }}" {% if request.endpoint=='admin_dashboard'
+                        %}class="active" {% endif %}>Admin Dashboard</a></li>
+                {% else %}
+                <li><a href="{{ url_for('dashboard') }}" {% if request.endpoint=='dashboard' %}class="active" {% endif
+                        %}>Dashboard</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('drivers') }}" {% if request.endpoint in ['drivers', 'add_driver'
+                        , 'edit_driver' , 'driver_stats' ] %}class="active" {% endif %}>Drivers</a></li>
+                <li><a href="{{ url_for('vehicles') }}" {% if request.endpoint in ['vehicles', 'add_vehicle'
+                        , 'edit_vehicle' ] %}class="active" {% endif %}>Vehicles</a></li>
+                <li><a href="{{ url_for('trips') }}" {% if request.endpoint in ['trips', 'add_trip' ] %}class="active"
+                        {% endif %}>Expenses</a></li>
+                <li class="user-menu">
+                    <span>👤 {{ session.username }} ({{ session.role|title }})</span>
+                    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+                <span class="close-alert">&times;</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer removed as requested -->
+
+    <script>
+        // Close alert functionality
+        document.querySelectorAll('.close-alert').forEach(button => {
+            button.addEventListener('click', function () {
+                this.parentElement.style.display = 'none';
+            });
+        });
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.style.display = 'none', 300);
+            });
+        }, 5000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Logistics Management{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="header-section">
+        <h1>Admin Dashboard</h1>
+        <div class="actions">
+            <a href="{{ url_for('export_trips') }}" class="btn btn-primary">📥 Export All Trips</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Drivers</h3>
+            <p class="stat-number">{{ total_drivers }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Vehicles</h3>
+            <p class="stat-number">{{ total_vehicles }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Trips</h3>
+            <p class="stat-number">{{ total_trips }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p class="stat-number">{{ total_users }}</p>
+        </div>
+    </div>
+
+    <div class="section-container" style="margin-top: 2rem;">
+        <h2>System Overview</h2>
+        <p>Welcome to the global admin view. You have access to all data across the platform.</p>
+        <div class="action-buttons" style="margin-top: 1rem;">
+            <a href="{{ url_for('trips') }}" class="btn btn-secondary">View All Trips</a>
+            <a href="{{ url_for('drivers') }}" class="btn btn-secondary">View All Drivers</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

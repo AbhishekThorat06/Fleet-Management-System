@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Add Vehicle - Logistics Management{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="page-header">
+        <h1>Add New Vehicle</h1>
+        <a href="{{ url_for('vehicles') }}" class="btn btn-secondary">← Back to Vehicles</a>
+    </div>
+
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('add_vehicle') }}" class="data-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="vehicle_number">Vehicle Number *</label>
+                    <input type="text" id="vehicle_number" name="vehicle_number" placeholder="e.g., MH12AB1234" required
+                        pattern="[A-Za-z]{2}\d{2}[A-Za-z]{1,2}\d{4}"
+                        title="Format: XX00AA1234 (e.g. MH12AB1234 or MH12A1234)">
+                    <small class="form-text text-muted">Format: XX00AA1234 (No spaces)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicle_type">Vehicle Type *</label>
+                    <select id="vehicle_type" name="vehicle_type" required>
+                        <option value="">Select Type</option>
+                        <option value="Truck">Truck</option>
+                        <option value="Van">Van</option>
+                        <option value="Car">Car</option>
+                        <option value="Motorcycle">Motorcycle</option>
+                        <option value="Container">Container</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="capacity">Capacity</label>
+                    <input type="text" id="capacity" name="capacity" placeholder="e.g., 5 tons, 10 passengers">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" name="status" required>
+                        <option value="Available">Available</option>
+                        <option value="In Use">In Use</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="driver_id">Assign Driver (Optional)</label>
+                <select id="driver_id" name="driver_id">
+                    <option value="">Unassigned</option>
+                    {% for driver in drivers %}
+                    <option value="{{ driver.id }}">{{ driver.name }} ({{ driver.license_number }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Vehicle</button>
+                <a href="{{ url_for('vehicles') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

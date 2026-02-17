@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Vehicle - Logistics Management{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="page-header">
+        <h1>Edit Vehicle</h1>
+        <a href="{{ url_for('vehicles') }}" class="btn btn-secondary">← Back to Vehicles</a>
+    </div>
+
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('edit_vehicle', vehicle_id=vehicle.id) }}" class="data-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="vehicle_number">Vehicle Number *</label>
+                    <input type="text" id="vehicle_number" name="vehicle_number" value="{{ vehicle.vehicle_number }}"
+                        required pattern="[A-Za-z]{2}\d{2}[A-Za-z]{1,2}\d{4}"
+                        title="Format: XX00AA1234 (e.g. MH12AB1234 or MH12A1234)">
+                    <small class="form-text text-muted">Format: XX00AA1234 (No spaces)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicle_type">Vehicle Type *</label>
+                    <select id="vehicle_type" name="vehicle_type" required>
+                        <option value="Truck" {% if vehicle.vehicle_type=='Truck' %}selected{% endif %}>Truck</option>
+                        <option value="Van" {% if vehicle.vehicle_type=='Van' %}selected{% endif %}>Van</option>
+                        <option value="Car" {% if vehicle.vehicle_type=='Car' %}selected{% endif %}>Car</option>
+                        <option value="Motorcycle" {% if vehicle.vehicle_type=='Motorcycle' %}selected{% endif %}>
+                            Motorcycle</option>
+                        <option value="Container" {% if vehicle.vehicle_type=='Container' %}selected{% endif %}>
+                            Container</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="capacity">Capacity</label>
+                    <input type="text" id="capacity" name="capacity" value="{{ vehicle.capacity or '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" name="status" required>
+                        <option value="Available" {% if vehicle.status=='Available' %}selected{% endif %}>Available
+                        </option>
+                        <option value="In Use" {% if vehicle.status=='In Use' %}selected{% endif %}>In Use</option>
+                        <option value="Maintenance" {% if vehicle.status=='Maintenance' %}selected{% endif %}>
+                            Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="driver_id">Assign Driver (Optional)</label>
+                <select id="driver_id" name="driver_id">
+                    <option value="">Unassigned</option>
+                    {% for driver in drivers %}
+                    <option value="{{ driver.id }}" {% if vehicle.driver_id==driver.id %}selected{% endif %}>
+                        {{ driver.name }} ({{ driver.license_number }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update Vehicle</button>
+                <a href="{{ url_for('vehicles') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

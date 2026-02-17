@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Logistics Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{ session.username }}!</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3>{{ total_drivers }}</h3>
+                <p>Total Drivers</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🚗</div>
+            <div class="stat-info">
+                <h3>{{ total_vehicles }}</h3>
+                <p>Total Vehicles</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <h3>{{ available_drivers }}</h3>
+                <p>Available Drivers</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">🔓</div>
+            <div class="stat-info">
+                <h3>{{ available_vehicles }}</h3>
+                <p>Available Vehicles</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+            <a href="{{ url_for('add_driver') }}" class="action-card">
+                <div class="action-icon">➕</div>
+                <h3>Add Driver</h3>
+                <p>Register a new driver</p>
+            </a>
+            
+            <a href="{{ url_for('add_vehicle') }}" class="action-card">
+                <div class="action-icon">➕</div>
+                <h3>Add Vehicle</h3>
+                <p>Register a new vehicle</p>
+            </a>
+            
+            <a href="{{ url_for('drivers') }}" class="action-card">
+                <div class="action-icon">👥</div>
+                <h3>Manage Drivers</h3>
+                <p>View and edit drivers</p>
+            </a>
+            
+            <a href="{{ url_for('vehicles') }}" class="action-card">
+                <div class="action-icon">🚗</div>
+                <h3>Manage Vehicles</h3>
+                <p>View and edit vehicles</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

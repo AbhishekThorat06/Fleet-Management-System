@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Expenses - Logistics Management{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="header-section">
+        <h1>Trip Expenses</h1>
+        <div class="actions">
+            <a href="{{ url_for('export_trips') }}" class="btn btn-secondary" style="margin-right: 10px;">📥 Export
+                CSV</a>
+            {% if session.role != 'admin' %}
+            <a href="{{ url_for('add_trip') }}" class="btn btn-primary">+ Add New Trip Expense</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        {% if trips %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Trip Cost</th>
+                        <th>Driver Pay</th>
+                        <th>Driver</th>
+                        <th>Vehicle</th>
+                        {% if session.role == 'admin' %}
+                        <th>User</th>
+                        {% endif %}
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trip in trips %}
+                    <tr>
+                        <td>{{ trip.source }}</td>
+                        <td>{{ trip.destination }}</td>
+                        <td>${{ trip.trip_cost }}</td>
+                        <td>${{ trip.driver_pay }}</td>
+                        <td>{{ trip.driver_name or 'N/A' }}</td>
+                        <td>{{ trip.vehicle_number or 'N/A' }}</td>
+                        {% if session.role == 'admin' %}
+                        <td>{{ trip.user_name }}</td>
+                        {% endif %}
+                        <td>{{ trip.created_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No trip expenses found. Start by adding a new trip expense.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
